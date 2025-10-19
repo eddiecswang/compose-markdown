@@ -19,10 +19,12 @@ import io.noties.markwon.MarkwonConfiguration
 import io.noties.markwon.SoftBreakAddsNewLinePlugin
 import io.noties.markwon.core.MarkwonTheme
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
+import io.noties.markwon.ext.tables.TableAwareMovementMethod;
 import io.noties.markwon.ext.tables.TablePlugin
 import io.noties.markwon.ext.tasklist.TaskListPlugin
 import io.noties.markwon.html.HtmlPlugin
 import io.noties.markwon.linkify.LinkifyPlugin
+import io.noties.markwon.movement.MovementMethodPlugin
 
 internal object MarkdownRender {
 
@@ -62,6 +64,7 @@ internal object MarkdownRender {
             .usePlugin(ImagesPlugin.create(context, coilImageLoader))
             .usePlugin(StrikethroughPlugin.create())
             .usePlugin(TablePlugin.create(context))
+            .usePlugin(MovementMethodPlugin.create(TableAwareMovementMethod.create()))
             .usePlugin(LinkifyPlugin.create(linkifyMask))
             .usePlugin(TaskListPlugin.create(context))
             .apply {
