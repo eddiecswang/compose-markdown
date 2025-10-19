@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.TextView
 import androidx.annotation.FontRes
 import androidx.annotation.IdRes
+import androidx.appcompat.widget.AppCompatTextView
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
@@ -87,7 +88,7 @@ fun MarkdownText(
 
             val linkTextColor = linkColor.takeOrElse { style.color.takeOrElse { defaultColor } }
 
-            CustomTextView(factoryContext).apply {
+            AppCompatTextView(factoryContext).apply {
                 viewId?.let { id = viewId }
                 fontResource?.let { font -> applyFontResource(font) }
                 importantForAccessibility = importForAccessibility
