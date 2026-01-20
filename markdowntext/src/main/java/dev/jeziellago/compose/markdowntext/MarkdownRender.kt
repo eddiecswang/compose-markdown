@@ -3,6 +3,7 @@ package dev.jeziellago.compose.markdowntext
 import android.content.Context
 import android.os.Build.VERSION.SDK_INT
 import android.text.Spanned
+import android.util.TypedValue
 import android.widget.TextView
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -16,15 +17,18 @@ import dev.jeziellago.compose.markdowntext.plugins.syntaxhighlight.SyntaxHighlig
 import io.noties.markwon.AbstractMarkwonPlugin
 import io.noties.markwon.Markwon
 import io.noties.markwon.MarkwonConfiguration
+import io.noties.markwon.MarkwonSpansFactory
 import io.noties.markwon.SoftBreakAddsNewLinePlugin
 import io.noties.markwon.core.MarkwonTheme
+import io.noties.markwon.core.spans.LastLineSpacingSpan
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
-import io.noties.markwon.ext.tables.TableAwareMovementMethod;
+import io.noties.markwon.ext.tables.TableAwareMovementMethod
 import io.noties.markwon.ext.tables.TablePlugin
 import io.noties.markwon.ext.tasklist.TaskListPlugin
 import io.noties.markwon.html.HtmlPlugin
 import io.noties.markwon.linkify.LinkifyPlugin
 import io.noties.markwon.movement.MovementMethodPlugin
+import org.commonmark.node.ListItem
 
 internal object MarkdownRender {
 
@@ -51,6 +55,12 @@ internal object MarkdownRender {
                 }
             }
             .build()
+
+        val lastLineSpacing = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            8f,
+            context.resources.displayMetrics
+        ).toInt()
 
         return Markwon.builderNoCore(context)
             .usePlugin(
@@ -101,6 +111,12 @@ internal object MarkdownRender {
                     builder.linkResolver { _, link ->
                         // handle individual clicks on Textview link
                         onLinkClicked.invoke(link)
+                    }
+                }
+
+                override fun configureSpansFactory(builder: MarkwonSpansFactory.Builder) {
+                    builder.appendFactory(ListItem::class.java) {
+                        _, _ -> LastLineSpacingSpan(lastLineSpacing)
                     }
                 }
             })
